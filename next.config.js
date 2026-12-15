@@ -11,14 +11,6 @@ const nextConfig = {
 		includePaths: [path.join(__dirname, 'styles')],
 		silenceDeprecations: ['import'],
 	},
-	turbopack: {
-		rules: {
-			'*.svg': {
-				loaders: ['@svgr/webpack'],
-				as: '*.js',
-			},
-		},
-	},
 	serverExternalPackages: ['gray-matter'],
 }
 
