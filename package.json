@@ -9,7 +9,6 @@
 		"analyze": "cross-env ANALYZE=true next build",
 		"svg": "npx @svgr/cli@8.1.0 -d components/social-icons components/social-icons/svgs",
 		"svg:share": "npx @svgr/cli@8.1.0 -d components/social-share-icons components/social-share-icons/svgs",
-		"export": "next export",
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
 		"prettier": "prettier --write \"**/*.+(js|jsx|json|yml|yaml|css|less|scss|ts|tsx|md|graphql|mdx)\"",

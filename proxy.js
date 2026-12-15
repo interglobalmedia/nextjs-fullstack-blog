@@ -192,7 +192,7 @@ const DELETED_POST_SLUGS = [
 	'when-you-forget-to-make-your-first-git-commit-to-remote-origin-checkout-into-a-new-branch-and-then-merge-into-main.mdx',
 ]
 
-export function middleware(request) {
+export function proxy(request) {
 	const { pathname } = request.nextUrl
 
 	// Only intercept /blog/* routes
