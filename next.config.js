@@ -12,6 +12,9 @@ const nextConfig = {
 		silenceDeprecations: ['import'],
 	},
 	serverExternalPackages: ['gray-matter'],
+	images: {
+		unoptimized: true,
+	},
 }
 
 module.exports = withBundleAnalyzer(nextConfig)
