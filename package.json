@@ -29,7 +29,6 @@
 		"@next/mdx": "^16.4.2",
 		"@tailwindcss/typography": "^0.5.19",
 		"@vercel/analytics": "^2.0.1",
-		"@vercel/og": "^0.4.2",
 		"browser-monads": "^1.0.0",
 		"classnames": "^2.5.1",
 		"framer-motion": "^12.38.0",
