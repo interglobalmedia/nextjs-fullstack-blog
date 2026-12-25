@@ -33,11 +33,11 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			'react-markdown': path.resolve(
-				__dirname,
+				import.meta.dirname,
 				'__mocks__/empty-mock.js',
 			),
 			'next/font/google': path.resolve(
-				__dirname,
+				import.meta.dirname,
 				'__mocks__/next-font-mock.js',
 			),
 		},
