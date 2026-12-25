@@ -7,7 +7,14 @@ const slugify = require('slug')
 const inquirer = require('inquirer')
 const open = require('open')
 
-inquirer.registerPrompt('datetime', require('inquirer-datepicker-prompt'))
+const currentDateTime = () => {
+	const now = new Date()
+	const pad = (value) => String(value).padStart(2, '0')
+	return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`
+}
+
+const isValidDate = (answer) =>
+	Number.isNaN(new Date(answer).getTime()) ? 'Use YYYY-MM-DD HH:MM' : true
 
 inquirer.prompt([
 	{
@@ -77,22 +84,22 @@ inquirer.prompt([
 			answer.length ? true : 'You must choose at least one tag',
 	},
 	{
-		type: 'datetime',
+		type: 'input',
 		name: 'date',
 		message: 'When would you like the post to be published?',
-		format: ['dd', '-', 'mm', '-', 'yyyy', ' ', 'hh', ':', 'MM', ' ', 'TT'],
+		default: currentDateTime,
+		validate: isValidDate,
 	},
 	{
-		type: 'datetime',
+		type: 'input',
 		name: 'lastModified',
 		message: 'When would you like the post to be modified?',
-		format: ['dd', '-', 'mm', '-', 'yyyy', ' ', 'hh', ':', 'MM', ' ', 'TT'],
+		default: currentDateTime,
+		validate: isValidDate,
 	},
 ])
 	.then(answers => {
 		const { slug, date, lastModified, title, author, excerpt, tags, isPublished, isFeatured } = answers;
-		date.getHours() + ' ' + date.getMinutes()
-		lastModified.getHours() + ' ' + lastModified.getMinutes()
 		const fileName = `data/blog/${slug}.mdx`
 		if (fs.existsSync(fileName)) {
 			throw 'That post already exists!';
@@ -101,8 +108,8 @@ inquirer.prompt([
 			`data/blog/${slug}.mdx`,
 			`---
 slug: '${slug}'
-date: '${date.toISOString()}'
-lastModified: '${date.toISOString()}'
+date: '${new Date(date).toISOString()}'
+lastModified: '${new Date(lastModified).toISOString()}'
 title: '${title}'
 author: '${author}'
 excerpt: '${excerpt}'
@@ -116,5 +123,5 @@ isFeatured: ${isFeatured}
 
 		fs.mkdirSync(`public/images/blog/${slug}`, { recursive: true })
 		console.log(`\n${slug} was created!`)
-		open(`http://localhost:3000/posts/${slug}`)
+		open(`http://localhost:3000/blog/${slug}`)
 	});
