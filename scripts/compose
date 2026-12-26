@@ -1,20 +1,11 @@
-// Note: open, inquirer, and inquirer-datepicker-prompt are pinned to CJS-compatible
-// versions (open@8, inquirer@8) due to ESM incompatibility with inquirer-datepicker-prompt.
-// To modernize, inquirer-datepicker-prompt would need to be replaced first.
+// Note: open, inquirer, and slug are pinned to v8. Newer versions are ESM-only,
+// and this script uses require (CJS).
 
 const fs = require('fs')
 const slugify = require('slug')
 const inquirer = require('inquirer')
 const open = require('open')
-
-const currentDateTime = () => {
-	const now = new Date()
-	const pad = (value) => String(value).padStart(2, '0')
-	return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`
-}
-
-const isValidDate = (answer) =>
-	Number.isNaN(new Date(answer).getTime()) ? 'Use YYYY-MM-DD HH:MM' : true
+const { currentDateTime, isValidDate } = require('./date-prompts')
 
 inquirer.prompt([
 	{
