@@ -1,13 +1,11 @@
-// Note: open, inquirer, and inquirer-datepicker-prompt are pinned to CJS-compatible
-// versions (open@8, inquirer@8) due to ESM incompatibility with inquirer-datepicker-prompt.
-// To modernize, inquirer-datepicker-prompt would need to be replaced first.
+// Note: open, inquirer, and slug are pinned to v8. Newer versions are ESM-only,
+// and this script uses require (CJS).
 
 const fs = require('fs')
 const slugify = require('slug')
 const inquirer = require('inquirer')
 const open = require('open')
-
-inquirer.registerPrompt('datetime', require('inquirer-datepicker-prompt'))
+const { currentDateTime, isValidDate } = require('./date-prompts')
 
 inquirer.prompt([
     {
@@ -80,16 +78,18 @@ inquirer.prompt([
             answer.length ? true : 'You must choose at least one tag',
     },
     {
-        type: 'datetime',
+        type: 'input',
         name: 'date',
         message: 'When would you like the project to be published?',
-        format: ['dd', '-', 'mm', '-', 'yyyy', ' ', 'hh', ':', 'MM', ' ', 'TT'],
+        default: currentDateTime,
+        validate: isValidDate,
     },
     {
-        type: 'datetime',
+        type: 'input',
         name: 'lastModified',
         message: 'When would you like the project to be last modified?',
-        format: ['dd', '-', 'mm', '-', 'yyyy', ' ', 'hh', ':', 'MM', ' ', 'TT'],
+        default: currentDateTime,
+        validate: isValidDate,
     },
 ])
     .then((answers) => {
@@ -117,8 +117,8 @@ inquirer.prompt([
             fileName,
             `---
 slug: '${slug}'
-date: '${date.toISOString()}'
-lastModified: '${lastModified.toISOString()}'
+date: '${new Date(date).toISOString()}'
+lastModified: '${new Date(lastModified).toISOString()}'
 title: '${title}'
 author: '${author}'
 summary: '${summary}'
