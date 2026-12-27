@@ -6,7 +6,11 @@ export default async function handler(req, res) {
 		return res.status(405).json({ message: 'Method not allowed' })
 	}
 
-	const { name, email, message } = req.body ?? {}
+	const { name, email, message, website } = req.body ?? {}
+
+	if (website) {
+		return res.status(200).json({ message: 'Email sent successfully' })
+	}
 
 	if (!isValidContact({ name, email, message })) {
 		return res.status(400).json({ message: 'Invalid input' })
@@ -23,7 +27,7 @@ export default async function handler(req, res) {
 		})
 
 		// Auto-reply disabled: sends to an unverified address (open relay risk).
-		// Re-enable after input validation in harden-contact-form.
+		// Keep disabled: validation can't tell if the address belongs to the sender.
 		// await transporter.sendMail({
 		// 	from: `"Your Blog" <${process.env.GMAIL_USER}>`,
 		// 	to: email,
