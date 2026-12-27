@@ -15,7 +15,7 @@ export default async function handler(req, res) {
 	try {
 		// Notification to you
 		await transporter.sendMail({
-			from: `"${name}" <${process.env.GMAIL_USER}>`,
+			from: { name, address: process.env.GMAIL_USER },
 			replyTo: email,
 			to: process.env.NOTIFY_EMAIL,
 			subject: `New contact form message from ${name}`,
