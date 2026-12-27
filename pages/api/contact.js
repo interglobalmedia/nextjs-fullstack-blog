@@ -19,11 +19,7 @@ export default async function handler(req, res) {
 			replyTo: email,
 			to: process.env.NOTIFY_EMAIL,
 			subject: `New contact form message from ${name}`,
-			text: message,
-			html: `
-        <p><strong>From:</strong> ${name} (${email})</p>
-        <p>${message}</p>
-      `,
+			text: `From: ${name} (${email})\n\n${message}`,
 		})
 
 		// Auto-reply disabled: sends to an unverified address (open relay risk).
